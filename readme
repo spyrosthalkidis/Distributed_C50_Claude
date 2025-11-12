@@ -1,0 +1,36 @@
+'ll create a distributed C5.0 implementation in Java based on the Vaidya and Clifton privacy-preserving protocol for vertically partitioned data, using sockets and Weka.
+
+Distributed C5.0 with Vertical Partitioning
+Code 
+I've created a comprehensive distributed C5.0 implementation in Java that includes:
+
+Key Components:
+Party.java - Represents each data holder with:
+Loading ARFF files and value files
+Computing information gain for local attributes
+Secure communication via sockets to exchange attribute gains
+Privacy-preserving attribute selection
+AttributeGainResult.java - Serializable class for communicating attribute quality between parties
+DistributedC50.java - Main classifier that:
+Merges vertically partitioned data
+Builds decision tree using ID3/C4.5-style algorithm
+Handles both nominal and numeric attributes
+Supports classification of new instances
+DecisionNode.java - Tree structure representation
+Main.java - Example usage demonstrating:
+Creating parties with your data files
+Socket-based communication setup
+Building the distributed classifier
+Key Features:
+Vertical Partitioning: Each party holds different attributes of the same instances
+Privacy-Preserving: Uses Vaidya-Clifton protocol - parties exchange only information gain values, not raw data
+Socket Communication: Parties communicate via TCP sockets to coordinate attribute selection
+Weka Integration: Uses Weka library for data handling and attribute types
+C5.0-style Algorithm: Information gain-based splitting with support for both categorical and continuous attributes
+Usage:
+Ensure Weka library is in your classpath
+Prepare ARFF files and corresponding values files
+Configure party addresses and ports in Main.java
+Run each party on different machines/ports
+The system will collaboratively build a decision tree
+The implementation maintains data privacy while allowing collaborative learning across vertically distributed datasets.
